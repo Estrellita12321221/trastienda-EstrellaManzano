@@ -1,49 +1,82 @@
+:root {
+    --color-primary-50: #d5d7f2;
+    --color-primary-100: #aaaee5;
+    --color-primary-200: #8086d7;
+    --color-primary-300: #565dca;
+    --color-primary-400: #373fb1;
+    --color-primary-500: #2A3087;
+    --color-primary-600: #22266c;
+    --color-primary-700: #191d51;
+    --color-primary-800: #111336;
+    --color-primary-900: #080a1b;
+
+    --color-neutral-50: #f6f6f8;
+    --color-neutral-100: #eeeef0;
+    --color-neutral-200: #e5e5e9;
+    --color-neutral-300: #dcdce1;
+    --color-neutral-400: #d4d4da;
+    --color-neutral-500: #CBCBD2;
+    --color-neutral-600: #a6a6b2;
+    --color-neutral-700: #818192;
+    --color-neutral-800: #60606f;
+    --color-neutral-900: #40404a;
+
+    --bg-page: var(--color-neutral-50);
+    --bg-surface: #ffffff;
+    --text-main: var(--color-neutral-900);
+    --text-muted: var(--color-neutral-700);
+    --border-subtle: var(--color-neutral-200);
+    --brand: var(--color-primary-500);
+    --brand-hover: var(--color-primary-600);
+
+    --color-accent-oklch: oklch(0.68 0.13 275);
+}
 
 body {
     font-family: Arial, sans-serif;
-    color: #333333;
-    background-color: #f5f2ed;
+    color: var(--text-main);
+    background-color: var(--bg-page);
     margin: 0;
 }
 
 header {
-    background-color: #49352b;
-    color: white;
+    background-color: var(--brand);
+    color: var(--bg-surface);
     padding: 20px;
-}
 
-header a {
-    color: white;
-}
+    a {
+        color: var(--bg-surface);
+    }
 
+    h1 {
+        color: var(--bg-surface);
+    }
+}
 
 h1 {
-    color: #49352b;
+    color: var(--brand);
 }
 
 h2 {
-    color: #49352b;
+    color: var(--brand);
 }
 
 h3 {
-    color: #333333;
+    color: var(--text-main);
 }
-
 
 main {
     padding: 20px;
 }
 
-
-
 article {
-    background-color: white;
+    background-color: var(--bg-surface);
     padding: 15px;
     margin-bottom: 15px;
 }
 
 a {
-    color: #49352b;
+    color: var(--brand);
 }
 
 .lista-carrito {
@@ -51,55 +84,89 @@ a {
     padding: 0;
 }
 
+nav {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
 
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
 
-nav button {
-    background-color: #49352b;
-    color: white;
+    a {
+        color: var(--text-muted);
+        text-decoration: none;
+
+        &[aria-current="page"] {
+            color: var(--brand);
+            font-weight: bold;
+        }
+
+        &:hover {
+            color: var(--text-main);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--brand);
+        }
+    }
 }
-
-
-nav a {
-    text-decoration: none;
-}
-
-nav a[aria-current="page"] {
-    color: #b56b35;
-    font-weight: bold;
-}
-
-
-nav a[aria-current="page"] {
-    color: #b56b35;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #b56b35;
-}
-
 
 .card {
-    border: 1px solid #ddd;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     border-radius: 8px;
+    padding: 15px;
+
+    .card-title {
+        color: var(--text-main);
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+    }
+
+    .card-author {
+        color: var(--text-muted);
+    }
+
+    .card-price {
+        color: var(--brand);
+        font-weight: bold;
+    }
+
+    button {
+        background-color: var(--brand);
+        color: var(--bg-surface);
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--brand-hover);
+        }
+    }
 }
 
 h2 + .card {
-    border-top: 3px solid #b56b35;
+    border-top: 3px solid var(--brand);
 }
-
 .badge {
-    background-color: #b56b35;
-    color: white;
+    background-color: var(--color-accent-oklch);
+    color: var(--bg-surface);
     padding: 5px;
 }
 
 .badge:empty {
     display: none;
 }
+
 article:has(.badge:not(:empty)) {
-    border: 2px solid #b56b35;
+    border: 2px solid var(--brand);
 }
+
 button[aria-label] {
     cursor: pointer;
 }
