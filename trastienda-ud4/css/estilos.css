@@ -1,4 +1,4 @@
-/* Reset universal: incluye padding y border en el tamaño total */
+
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -31,6 +31,7 @@
     --text-main: var(--color-neutral-900);
     --text-muted: var(--color-neutral-700);
     --border-subtle: var(--color-neutral-200);
+
     --brand: var(--color-primary-500);
     --brand-hover: var(--color-primary-600);
 
@@ -46,6 +47,19 @@
     --text-xl: 1.25rem;
     --text-2xl: 1.5rem;
     --text-3xl: 1.875rem;
+
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+img, picture, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 body {
@@ -57,35 +71,63 @@ body {
     background-color: var(--bg-page);
 }
 
+.app-container {
+    max-width: 393px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    background-color: var(--bg-page);
+}
+
 header {
     background-color: var(--brand);
-    color: var(--bg-surface);
+    color: white;
     padding: 20px;
+}
 
-    a {
-        color: var(--bg-surface);
-    }
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: var(--font-display);
+}
 
-    h1 {
-        color: var(--bg-surface);
-    }
+header button[aria-label] {
+    color: white;
+}
+
+header button[aria-label]:hover {
+    color: var(--color-primary-100);
+}
+
+main {
+    padding: 20px;
+    min-height: 100dvh;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
 }
 
 h1 {
+    font-size: var(--text-2xl);
     color: var(--brand);
 }
 
 h2 {
+    font-size: var(--text-xl);
     color: var(--brand);
     margin-bottom: 24px;
 }
 
 h3 {
+    font-size: var(--text-lg);
     color: var(--text-main);
 }
 
-main {
-    padding: 20px;
+p {
+    max-width: 65ch;
 }
 
 article {
@@ -106,83 +148,96 @@ a {
 nav {
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
+}
 
-    ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-    a {
-        color: var(--text-muted);
-        text-decoration: none;
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+}
 
-        &[aria-current="page"] {
-            color: var(--brand);
-            font-weight: bold;
-        }
+nav a[aria-current="page"] {
+    color: var(--brand);
+    font-weight: 700;
+}
 
-        &:hover {
-            color: var(--text-main);
-        }
+nav a:hover {
+    color: var(--text-main);
+}
 
-        &:focus-visible {
-            outline: 2px solid var(--brand);
-        }
-    }
+nav a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
 }
 
 .card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
     margin-top: 16px;
     width: 100%;
     max-width: 360px;
-    padding: 1rem; /* Relleno interior de 16px */
-    margin-block-end: 1rem; /* Margen inferior */
-
-    .card-title {
-        color: var(--text-main);
-
-        a {
-            color: var(--text-main);
-            text-decoration: none;
-        }
-    }
-
-    .card-author {
-        color: var(--text-muted);
-    }
-
-    .card-price {
-        color: var(--brand);
-        font-weight: bold;
-    }
-
-    button {
-        background-color: var(--brand);
-        color: var(--bg-surface);
-        border: none;
-        display: inline-block;
-        min-height: 44px;
-        padding: 12px 16px;
-        cursor: pointer;
-
-        &:hover {
-            background-color: var(--brand-hover);
-        }
-    }
+    padding: 1rem;
+    margin-block-end: 1rem;
 }
 
-h2 + .card {
-    border-top: 3px solid var(--brand);
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card-title {
+    color: var(--text-main);
+}
+
+.card-author {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.card-price {
+    font-weight: 700;
+}
+
+.card-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center top;
+    background-color: var(--color-neutral-100);
+    margin-bottom: 12px;
+}
+
+.card button {
+    background-color: var(--brand);
+    color: white;
+    border: none;
+    display: inline-block;
+    min-height: 44px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+}
+
+.card button:hover {
+    background-color: var(--brand-hover);
 }
 
 .badge {
-    background-color: var(--color-accent-oklch);
-    color: var(--bg-surface);
-    padding: 5px;
+    background-image: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+    color: white;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    display: inline-block;
+    font-size: var(--text-xs);
+    margin-bottom: 10px;
 }
 
 .badge:empty {
@@ -193,50 +248,44 @@ article:has(.badge:not(:empty)) {
     border: 2px solid var(--brand);
 }
 
+h2 + .card {
+    border-top: 3px solid var(--brand);
+}
+
 button[aria-label] {
+    background: transparent;
+    border: 0;
+    color: var(--text-main);
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
     cursor: pointer;
 }
 
-h1,
-h2,
-h3 {
-    font-family: var(--font-display);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+button[aria-label]:hover {
+    background-color: var(--color-neutral-100);
+    color: var(--brand);
 }
 
-h1 {
-    font-size: var(--text-2xl);
+button[aria-label]:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
 }
 
-h2 {
-    font-size: var(--text-xl);
+.icon {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    vertical-align: middle;
 }
 
-h3 {
-    font-size: var(--text-lg);
+.card-title {
+    margin-top: 8px;
 }
 
-.card-author,
-nav a {
+.card-author, nav a {
     font-size: var(--text-sm);
 }
 
 .badge {
     font-size: var(--text-xs);
-}
-
-p {
-    max-width: 65ch;
-}
-
-main {
-    min-height: 100dvh;
-}
-
-/* Contenedor centrado y con relleno lateral */
-.app-container {
-    max-width: 393px;
-    margin-inline: auto; /* Centra horizontalmente */
-    padding-inline: 16px; /* Relleno izquierdo y derecho */
 }
