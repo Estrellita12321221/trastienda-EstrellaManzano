@@ -1,9 +1,18 @@
 
+/* 
+   1. RESET UNIVERSAL
+    */
+
+/* Incluye padding y bordes dentro del ancho total de los elementos */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
+
+/* 2. VARIABLES Y TOKENS*/
+
 :root {
+    /* Colores principales */
     --color-primary-50: #d5d7f2;
     --color-primary-100: #aaaee5;
     --color-primary-200: #8086d7;
@@ -15,6 +24,7 @@
     --color-primary-800: #111336;
     --color-primary-900: #080a1b;
 
+    /* Colores neutros */
     --color-neutral-50: #f6f6f8;
     --color-neutral-100: #eeeef0;
     --color-neutral-200: #e5e5e9;
@@ -26,6 +36,7 @@
     --color-neutral-800: #60606f;
     --color-neutral-900: #40404a;
 
+    /* Variables de la interfaz */
     --bg-page: var(--color-neutral-50);
     --bg-surface: #ffffff;
     --text-main: var(--color-neutral-900);
@@ -37,9 +48,11 @@
 
     --color-accent-oklch: oklch(0.68 0.13 275);
 
+    /* Tipografías */
     --font-body: 'Inter', system-ui, sans-serif;
     --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 
+    /* Tamaños de texto */
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
@@ -48,20 +61,35 @@
     --text-2xl: 1.5rem;
     --text-3xl: 1.875rem;
 
+    /* Radios de esquina */
     --radius-md: 8px;
     --radius-lg: 12px;
 
+    /* Sombras */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    /* Escala de capas: organiza el orden de los elementos */
+    --z-sticky: 20;
+    --z-overlay: 40;
+    --z-modal: 50;
+
+    /* Color oscuro que aparece detrás del menú y del modal */
+    --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
+
+/* 3. ESTILOS GENERALES*/
+
+/* Evita que las imágenes y los SVG se salgan de su contenedor */
 img, picture, svg {
     max-width: 100%;
     height: auto;
     display: block;
 }
 
+/* Estilos generales de la página */
 body {
     margin: 0;
     font-family: var(--font-body);
@@ -71,6 +99,7 @@ body {
     background-color: var(--bg-page);
 }
 
+/* Contenedor de la aplicación con ancho de móvil */
 .app-container {
     max-width: 393px;
     margin-inline: auto;
@@ -78,12 +107,27 @@ body {
     background-color: var(--bg-page);
 }
 
-header {
-    background-color: var(--brand);
-    color: white;
-    padding: 20px;
+/* Estilos de los enlaces */
+a {
+    color: var(--brand);
 }
 
+
+/* 4. CABECERA FIJA*/
+
+/* Sticky mantiene la cabecera arriba cuando hacemos scroll */
+header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+
+    background-color: var(--brand);
+    color: white;
+    padding: 1rem;
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+/* Enlace del nombre de la tienda */
 header a {
     color: white;
     text-decoration: none;
@@ -91,19 +135,27 @@ header a {
     font-family: var(--font-display);
 }
 
+/* Botones de iconos de la cabecera */
 header button[aria-label] {
     color: white;
 }
 
+/* Cambio de color al pasar el ratón */
 header button[aria-label]:hover {
     color: var(--color-primary-100);
 }
 
+
+/* 5. CONTENIDO PRINCIPAL*/
+
+/* Añadimos espacio inferior para que la barra fija no tape el contenido */
 main {
     padding: 20px;
+    padding-block-end: 5rem;
     min-height: 100dvh;
 }
 
+/* Tipografía de los títulos */
 h1, h2, h3 {
     font-family: var(--font-display);
     line-height: 1.2;
@@ -126,62 +178,26 @@ h3 {
     color: var(--text-main);
 }
 
+/* Limita la longitud de los párrafos */
 p {
     max-width: 65ch;
 }
 
-article {
-    background-color: var(--bg-surface);
-    padding: 15px;
-    margin-bottom: 15px;
-}
 
-a {
-    color: var(--brand);
-}
+/* 6. TARJETAS DE LIBROS*/
 
-.lista-carrito {
-    list-style: none;
-    padding: 0;
-}
-
-nav {
-    background-color: var(--bg-surface);
-    border-top: 1px solid var(--border-subtle);
-}
-
-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-nav a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: var(--text-sm);
-}
-
-nav a[aria-current="page"] {
-    color: var(--brand);
-    font-weight: 700;
-}
-
-nav a:hover {
-    color: var(--text-main);
-}
-
-nav a:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
-}
-
+/* La tarjeta es el marco de referencia para colocar el badge */
 .card {
+    position: relative;
+    isolation: isolate;
+
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     overflow: hidden;
+
     box-shadow: var(--shadow-sm);
+
     margin-top: 16px;
     width: 100%;
     max-width: 360px;
@@ -189,23 +205,29 @@ nav a:focus-visible {
     margin-block-end: 1rem;
 }
 
+/* La sombra aumenta cuando pasamos el ratón */
 .card:hover {
     box-shadow: var(--shadow-md);
 }
 
+/* Título de la tarjeta */
 .card-title {
     color: var(--text-main);
+    margin-top: 8px;
 }
 
+/* Autor del libro */
 .card-author {
     color: var(--text-muted);
     font-size: var(--text-sm);
 }
 
+/* Precio del libro */
 .card-price {
     font-weight: 700;
 }
 
+/* Portada del libro: mantiene proporción vertical */
 .card-cover {
     width: 100%;
     aspect-ratio: 2 / 3;
@@ -215,6 +237,7 @@ nav a:focus-visible {
     margin-bottom: 12px;
 }
 
+/* Botón de compra de cada tarjeta */
 .card button {
     background-color: var(--brand);
     color: white;
@@ -226,10 +249,12 @@ nav a:focus-visible {
     border-radius: var(--radius-md);
 }
 
+/* Cambia el fondo del botón al pasar el ratón */
 .card button:hover {
     background-color: var(--brand-hover);
 }
 
+/* Badge de novedad */
 .badge {
     background-image: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
     color: white;
@@ -238,20 +263,32 @@ nav a:focus-visible {
     display: inline-block;
     font-size: var(--text-xs);
     margin-bottom: 10px;
+
+    /* Coloca el badge encima de la portada */
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1;
 }
 
+/* Oculta los badges que estén vacíos */
 .badge:empty {
     display: none;
 }
 
+/* Destaca las tarjetas que tienen un badge */
 article:has(.badge:not(:empty)) {
     border: 2px solid var(--brand);
 }
 
+/* Borde superior de la primera tarjeta después de un h2 */
 h2 + .card {
     border-top: 3px solid var(--brand);
 }
 
+/* 7. BOTONES E ICONOS*/
+
+/* Limpia el estilo predeterminado de los botones con aria-label */
 button[aria-label] {
     background: transparent;
     border: 0;
@@ -261,16 +298,19 @@ button[aria-label] {
     cursor: pointer;
 }
 
+/* Estilo al pasar el ratón por los botones de iconos */
 button[aria-label]:hover {
     background-color: var(--color-neutral-100);
     color: var(--brand);
 }
 
+/* Contorno visible al navegar con el teclado */
 button[aria-label]:focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
 }
 
+/* Tamaño y alineación de los iconos SVG */
 .icon {
     display: inline-block;
     width: 1.25rem;
@@ -278,14 +318,149 @@ button[aria-label]:focus-visible {
     vertical-align: middle;
 }
 
-.card-title {
-    margin-top: 8px;
+
+/* 8. BARRA DE NAVEGACIÓN INFERIOR FIJA */
+
+/* Estilos generales de la navegación */
+nav {
+    background-color: var(--bg-surface);
+    border-block-start: 1px solid var(--border-subtle);
 }
 
-.card-author, nav a {
+/* La barra se queda fija en la parte inferior */
+nav[aria-label="Secciones de la app"] {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-width: 393px;
+    margin-inline: auto;
+    z-index: var(--z-sticky);
+}
+
+/* Quitamos las viñetas y espacios de la lista */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Enlaces de navegación */
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
     font-size: var(--text-sm);
 }
 
-.badge {
-    font-size: var(--text-xs);
+/* Marca la página actual */
+nav a[aria-current="page"] {
+    color: var(--brand);
+    font-weight: 700;
+}
+
+/* Cambio de color al pasar el ratón */
+nav a:hover {
+    color: var(--text-main);
+}
+
+/* Contorno de teclado para los enlaces */
+nav a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+
+/* 9. MENÚ LATERAL CON POPOVER */
+
+/* Panel lateral que aparece al pulsar el botón hamburguesa */
+.drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+
+    margin: 0;
+    width: min(75vw, 295px);
+    height: 100dvh;
+
+    padding: 1.5rem;
+    border: 0;
+
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Fondo oscuro detrás del menú lateral */
+.drawer::backdrop {
+    background-color: var(--bg-backdrop);
+}
+
+/* Título del menú */
+.drawer p {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--brand);
+}
+
+/* Lista de enlaces del menú */
+.drawer ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Separación de los elementos del menú */
+.drawer li {
+    margin-block: 1rem;
+}
+
+/* Enlaces del menú lateral */
+.drawer a {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+/* Color de los enlaces al pasar el ratón */
+.drawer a:hover {
+    color: var(--brand);
+}
+
+
+/* 10. VENTANA MODAL CON DIALOG */
+
+/* Apariencia de la ventana modal */
+.modal {
+    max-width: min(90vw, 350px);
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Fondo oscuro que aparece detrás del modal */
+.modal::backdrop {
+    background-color: var(--bg-backdrop);
+}
+
+/* Título del modal */
+.modal h2 {
+    margin-top: 0;
+}
+
+/* Botón del formulario del modal */
+.modal button {
+    background-color: var(--brand);
+    color: white;
+    border: 0;
+    padding: 12px 16px;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+/* Efecto hover del botón del modal */
+.modal button:hover {
+    background-color: var(--brand-hover);
 }

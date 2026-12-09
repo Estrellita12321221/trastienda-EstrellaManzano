@@ -6,19 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Trastienda</title>
 
+    <!-- Fuentes utilizadas en la aplicación -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 
+    <!-- Archivo CSS principal -->
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
+    <!-- Contenedor que limita la aplicación al ancho de un móvil -->
     <div class="app-container">
 
+        <!-- Cabecera que se queda pegada arriba al hacer scroll -->
         <header>
             <a href="index.html">La Trastienda</a>
 
+            <!-- Botón de búsqueda con icono SVG -->
             <button type="button" aria-label="Buscar">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
@@ -26,16 +31,19 @@
                 </svg>
             </button>
 
-            <button type="button" aria-label="Abrir menú">
+            <!-- Botón que abre el menú lateral -->
+            <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
             </button>
         </header>
 
+        <!-- Contenido principal de la pantalla Home -->
         <main>
             <h1>Novela negra y thriller</h1>
 
+            <!-- Sección de novedades -->
             <section>
                 <h2>Novedades</h2>
 
@@ -76,6 +84,7 @@
                 </article>
             </section>
 
+            <!-- Sección de libros recomendados -->
             <section>
                 <h2>Recomendados</h2>
 
@@ -84,7 +93,9 @@
                     <h3 class="card-title">La paciente silenciosa</h3>
                     <p class="card-author">Alex Michaelides</p>
                     <p class="card-price">19,90 €</p>
-                    <button type="button">Añadir a la cesta</button>
+
+                    <!-- commandfor conecta el botón con el modal -->
+                    <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                 </article>
 
                 <article class="card">
@@ -92,7 +103,7 @@
                     <h3 class="card-title">El silencio de la ciudad blanca</h3>
                     <p class="card-author">Eva García Sáenz de Urturi</p>
                     <p class="card-price">20,90 €</p>
-                    <button type="button">Añadir a la cesta</button>
+                    <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                 </article>
 
                 <article class="card">
@@ -100,12 +111,13 @@
                     <h3 class="card-title">La sombra del viento</h3>
                     <p class="card-author">Carlos Ruiz Zafón</p>
                     <p class="card-price">12,90 €</p>
-                    <button type="button">Añadir a la cesta</button>
+                    <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                 </article>
             </section>
         </main>
 
-        <nav>
+        <!-- Barra de navegación inferior fija -->
+        <nav aria-label="Secciones de la app">
             <ul>
                 <li><a href="index.html" aria-current="page">Inicio</a></li>
                 <li><a href="#">Explorar</a></li>
@@ -115,5 +127,41 @@
         </nav>
 
     </div>
+
+    <!-- Menú lateral: popover permite abrirlo y cerrarlo sin JavaScript -->
+    <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+
+        <!-- Botón que cierra el menú lateral -->
+        <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+            ✕
+        </button>
+
+        <p>La Trastienda</p>
+
+        <!-- Enlaces del menú lateral -->
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#">Explorar</a></li>
+            <li><a href="carrito.html">Cesta</a></li>
+            <li><a href="#">Perfil</a></li>
+        </ul>
+    </aside>
+
+    <!-- Ventana modal que se abre al añadir un libro recomendado -->
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+
+        <!-- Enlace para ir a la cesta -->
+        <a href="carrito.html">Ir a la cesta</a>
+
+        <!-- El formulario con method dialog permite cerrar el modal -->
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+
+    </dialog>
 </body>
 </html>
