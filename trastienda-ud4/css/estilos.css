@@ -1,3 +1,8 @@
+/* Reset universal: incluye padding y border en el tamaño total */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 :root {
     --color-primary-50: #d5d7f2;
     --color-primary-100: #aaaee5;
@@ -72,6 +77,7 @@ h1 {
 
 h2 {
     color: var(--brand);
+    margin-bottom: 24px;
 }
 
 h3 {
@@ -130,7 +136,11 @@ nav {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    padding: 15px;
+    margin-top: 16px;
+    width: 100%;
+    max-width: 360px;
+    padding: 1rem; /* Relleno interior de 16px */
+    margin-block-end: 1rem; /* Margen inferior */
 
     .card-title {
         color: var(--text-main);
@@ -154,7 +164,9 @@ nav {
         background-color: var(--brand);
         color: var(--bg-surface);
         border: none;
-        padding: 10px;
+        display: inline-block;
+        min-height: 44px;
+        padding: 12px 16px;
         cursor: pointer;
 
         &:hover {
@@ -166,6 +178,7 @@ nav {
 h2 + .card {
     border-top: 3px solid var(--brand);
 }
+
 .badge {
     background-color: var(--color-accent-oklch);
     color: var(--bg-surface);
@@ -219,4 +232,11 @@ p {
 
 main {
     min-height: 100dvh;
+}
+
+/* Contenedor centrado y con relleno lateral */
+.app-container {
+    max-width: 393px;
+    margin-inline: auto; /* Centra horizontalmente */
+    padding-inline: 16px; /* Relleno izquierdo y derecho */
 }
