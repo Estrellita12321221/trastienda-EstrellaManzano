@@ -6,26 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Trastienda</title>
 
-    <!-- Fuentes utilizadas en la aplicación -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Fuentes de la aplicación -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" display=swap>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Archivo CSS principal -->
+    <!-- Hoja de estilos principal -->
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
-    <!-- Contenedor que limita la aplicación al ancho de un móvil -->
+    <!-- Contenedor principal de la aplicación móvil -->
     <div class="app-container">
 
-        <!-- Cabecera que se queda pegada arriba al hacer scroll -->
-        <header>
-            <a href="index.html">La Trastienda</a>
+        <!-- Cabecera fija durante el desplazamiento -->
+        <header class="app-header">
+            <a href="index.html" class="header-logo">La Trastienda</a>
 
-            <!-- Botón de búsqueda con icono SVG -->
+            <!-- Botón de búsqueda -->
             <button type="button" aria-label="Buscar">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
                     <path d="m20 20-4-4"></path>
                 </svg>
@@ -33,91 +34,154 @@
 
             <!-- Botón que abre el menú lateral -->
             <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
             </button>
         </header>
 
-        <!-- Contenido principal de la pantalla Home -->
+        <!-- Contenido principal de Home -->
         <main>
             <h1>Novela negra y thriller</h1>
 
-            <!-- Sección de novedades -->
+            <!-- Novedades -->
             <section>
                 <h2>Novedades</h2>
-
+                
                 <article class="card">
-                    <img class="card-cover" src="img/el-problema-final.jpg" alt="Portada de El problema final">
-                    <span class="badge">Novedad</span>
-                    <h3 class="card-title">El problema final</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/el-problema-final.jpg"
+                            alt="Portada de El problema final">
+                        <span class="badge">Novedad</span>
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">El problema final</a>
+                    </h3>
                     <p class="card-author">Arturo Pérez-Reverte</p>
                     <p class="card-price">21,90 €</p>
-                    <button type="button">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
 
                 <article class="card">
-                    <img class="card-cover" src="img/la-asistenta.jpg" alt="Portada de La asistenta">
-                    <span class="badge">Novedad</span>
-                    <h3 class="card-title">La asistenta</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/la-asistenta.jpg"
+                            alt="Portada de La asistenta">
+                        <span class="badge">Novedad</span>
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">La asistenta</a>
+                    </h3>
                     <p class="card-author">Freida McFadden</p>
                     <p class="card-price">18,90 €</p>
-                    <button type="button">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
 
                 <article class="card">
-                    <img class="card-cover" src="img/el-ultimo-secreto.jpg" alt="Portada de El último secreto">
-                    <span class="badge">Novedad</span>
-                    <h3 class="card-title">El último secreto</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/el-ultimo-secreto.jpg"
+                            alt="Portada de El último secreto">
+                        <span class="badge">Novedad</span>
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">El último secreto</a>
+                    </h3>
                     <p class="card-author">Dan Brown</p>
                     <p class="card-price">24,90 €</p>
-                    <button type="button">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
 
                 <article class="card">
-                    <img class="card-cover" src="img/victoria.jpg" alt="Portada de Victoria">
-                    <span class="badge">Novedad</span>
-                    <h3 class="card-title">Victoria</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/victoria.jpg"
+                            alt="Portada de Victoria">
+                        <span class="badge">Novedad</span>
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">Victoria</a>
+                    </h3>
                     <p class="card-author">Paloma Sánchez-Garnica</p>
                     <p class="card-price">22,50 €</p>
-                    <button type="button">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
             </section>
 
-            <!-- Sección de libros recomendados -->
+            <!-- Libros recomendados -->
             <section>
                 <h2>Recomendados</h2>
 
                 <article class="card">
-                    <img class="card-cover" src="img/la-paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa">
-                    <h3 class="card-title">La paciente silenciosa</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/la-paciente-silenciosa.jpg"
+                            alt="Portada de La paciente silenciosa">
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">La paciente silenciosa</a>
+                    </h3>
                     <p class="card-author">Alex Michaelides</p>
                     <p class="card-price">19,90 €</p>
-
-                    <!-- commandfor conecta el botón con el modal -->
-                    <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
 
                 <article class="card">
-                    <img class="card-cover" src="img/el-silencio-de-la-ciudad-blanca.jpg" alt="Portada de El silencio de la ciudad blanca">
-                    <h3 class="card-title">El silencio de la ciudad blanca</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/el-silencio-de-la-ciudad-blanca.jpg"
+                            alt="Portada de El silencio de la ciudad blanca">
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">El silencio de la ciudad blanca</a>
+                    </h3>
                     <p class="card-author">Eva García Sáenz de Urturi</p>
                     <p class="card-price">20,90 €</p>
-                    <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
 
                 <article class="card">
-                    <img class="card-cover" src="img/la-sombra-del-viento.jpg" alt="Portada de La sombra del viento">
-                    <h3 class="card-title">La sombra del viento</h3>
+                    <div class="book-cover-wrap">
+                        <img class="card-cover" src="img/la-sombra-del-viento.jpg"
+                            alt="Portada de La sombra del viento">
+                    </div>
+
+                    <h3 class="card-title">
+                        <a href="detalle.html">La sombra del viento</a>
+                        <span class="badge"></span>
+                    </h3>
                     <p class="card-author">Carlos Ruiz Zafón</p>
                     <p class="card-price">12,90 €</p>
-                    <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+                    <button class="btn-primary" type="button"
+                        commandfor="modal-cesta" command="show-modal">
+                        Añadir a la cesta
+                    </button>
                 </article>
             </section>
         </main>
 
-        <!-- Barra de navegación inferior fija -->
-        <nav aria-label="Secciones de la app">
+        <!-- Navegación inferior fija -->
+        <nav class="bottom-nav" aria-label="Secciones de la app">
             <ul>
                 <li><a href="index.html" aria-current="page">Inicio</a></li>
                 <li><a href="#">Explorar</a></li>
@@ -125,20 +189,18 @@
                 <li><a href="#">Perfil</a></li>
             </ul>
         </nav>
-
     </div>
 
-    <!-- Menú lateral: popover permite abrirlo y cerrarlo sin JavaScript -->
-    <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
-
-        <!-- Botón que cierra el menú lateral -->
-        <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+    <!-- Menú lateral que se abre con popover -->
+    <aside id="menu-drawer" class="drawer" popover>
+        <button type="button" class="drawer-close"
+            popovertarget="menu-drawer" popovertargetaction="hide"
+            aria-label="Cerrar menú">
             ✕
         </button>
 
-        <p>La Trastienda</p>
+        <h2>La Trastienda</h2>
 
-        <!-- Enlaces del menú lateral -->
         <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="#">Explorar</a></li>
@@ -147,21 +209,16 @@
         </ul>
     </aside>
 
-    <!-- Ventana modal que se abre al añadir un libro recomendado -->
-    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <!-- Modal de confirmación de compra -->
+   <dialog id="modal-cesta" class="modal" aria-labelledby="modal-titulo">
+    <h2 id="modal-titulo">Libro añadido</h2>
+    <p>El libro se ha añadido a tu cesta.</p>
 
-        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <a href="carrito.html" class="btn-primary">Ir a la cesta</a>
 
-        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
-
-        <!-- Enlace para ir a la cesta -->
-        <a href="carrito.html">Ir a la cesta</a>
-
-        <!-- El formulario con method dialog permite cerrar el modal -->
-        <form method="dialog">
-            <button type="submit">Seguir comprando</button>
-        </form>
-
-    </dialog>
+    <form method="dialog">
+        <button type="submit" class="btn-secondary">Seguir comprando</button>
+    </form>
+</dialog>
 </body>
 </html>

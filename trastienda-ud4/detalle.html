@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El problema final - La Trastienda</title>
+
+    <!-- Fuentes de la aplicación -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Cabecera con enlace para volver al inicio -->
+        <header class="app-header">
+            <a href="index.html" aria-label="Volver al inicio">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"></path>
+                </svg>
+            </a>
+            <a href="index.html" class="header-logo">La Trastienda</a>
+        </header>
+
+        <!-- Información del libro -->
+        <main class="book-detail">
+            <h1>El problema final</h1>
+
+            <div class="book-cover-wrap">
+                <img class="card-cover" src="img/el-problema-final.jpg"
+                    alt="Portada de El problema final">
+                <span class="badge badge--featured">Más vendido</span>
+            </div>
+
+            <p class="book-author">Arturo Pérez-Reverte</p>
+            <p class="book-price">21,90 €</p>
+
+            <button class="btn-primary" type="button"
+                commandfor="modal-cesta" command="show-modal">
+                Añadir a la cesta
+            </button>
+
+            <!-- Sinopsis del libro -->
+            <section class="book-synopsis">
+                <h2>Sinopsis</h2>
+
+                <p>
+                    En junio de 1960, un temporal mantiene aisladas a nueve
+                    personas en un pequeño hotel de una isla. Cuando uno de
+                    los huéspedes aparece muerto, todos se convierten en
+                    sospechosos. Un misterio que pondrá a prueba la capacidad
+                    de observación y deducción de los presentes.
+                </p>
+            </section>
+
+            <!-- Datos técnicos del libro -->
+            <section>
+                <h2>Características</h2>
+
+                <ul class="book-specs">
+                    <li>ISBN: consultar edición</li>
+                    <li>Páginas: consultar edición</li>
+                    <li>Editorial: Alfaguara</li>
+                    <li>Encuadernación: consultar edición</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de confirmación de compra -->
+    <dialog id="modal-cesta" class="modal" aria-labelledby="modal-titulo">
+    <h2 id="modal-titulo">Libro añadido</h2>
+    <p>El libro se ha añadido a tu cesta.</p>
+
+    <a href="carrito.html" class="btn-primary">Ir a la cesta</a>
+
+    <form method="dialog">
+        <button type="submit" class="btn-secondary">Seguir comprando</button>
+    </form>
+</dialog>
+</body>
+</html>

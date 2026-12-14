@@ -1,7 +1,5 @@
 
-/* 
-   1. RESET UNIVERSAL
-    */
+/* 1. RESET UNIVERSAL */
 
 /* Incluye padding y bordes dentro del ancho total de los elementos */
 *, *::before, *::after {
@@ -9,7 +7,7 @@
 }
 
 
-/* 2. VARIABLES Y TOKENS*/
+/* 2. VARIABLES Y TOKENS */
 
 :root {
     /* Colores principales */
@@ -70,17 +68,17 @@
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
-    /* Escala de capas: organiza el orden de los elementos */
+    /* Escala de capas */
     --z-sticky: 20;
     --z-overlay: 40;
     --z-modal: 50;
 
-    /* Color oscuro que aparece detrás del menú y del modal */
+    /* Color del fondo oscuro */
     --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
 
-/* 3. ESTILOS GENERALES*/
+/* 3. ESTILOS GENERALES */
 
 /* Evita que las imágenes y los SVG se salgan de su contenedor */
 img, picture, svg {
@@ -99,9 +97,10 @@ body {
     background-color: var(--bg-page);
 }
 
-/* Contenedor de la aplicación con ancho de móvil */
+/* Contenedor de la aplicación móvil */
 .app-container {
     max-width: 393px;
+    min-height: 100dvh;
     margin-inline: auto;
     padding-inline: 16px;
     background-color: var(--bg-page);
@@ -113,42 +112,40 @@ a {
 }
 
 
-/* 4. CABECERA FIJA*/
+/* 4. CABECERA FIJA */
 
-/* Sticky mantiene la cabecera arriba cuando hacemos scroll */
+/* Sticky mantiene la cabecera arriba al hacer scroll */
 header {
     position: sticky;
     inset-block-start: 0;
     z-index: var(--z-sticky);
-
     background-color: var(--brand);
-    color: white;
+    color: var(--bg-surface);
     padding: 1rem;
     border-block-end: 1px solid var(--border-subtle);
-}
 
-/* Enlace del nombre de la tienda */
-header a {
-    color: white;
+& h1 {
+        color: var(--bg-surface);
+}
+& a {
+    color: var(--bg-surface);
     text-decoration: none;
     font-weight: 700;
     font-family: var(--font-display);
 }
 
-/* Botones de iconos de la cabecera */
-header button[aria-label] {
-    color: white;
+& button[aria-label] {
+    color: var(--bg-surface);
 }
 
-/* Cambio de color al pasar el ratón */
-header button[aria-label]:hover {
+& button[aria-label]:hover {
     color: var(--color-primary-100);
 }
+}
 
+/* 5. CONTENIDO PRINCIPAL */
 
-/* 5. CONTENIDO PRINCIPAL*/
-
-/* Añadimos espacio inferior para que la barra fija no tape el contenido */
+/* Espacio inferior para que la barra fija no tape el contenido */
 main {
     padding: 20px;
     padding-block-end: 5rem;
@@ -170,7 +167,7 @@ h1 {
 h2 {
     font-size: var(--text-xl);
     color: var(--brand);
-    margin-bottom: 24px;
+    margin-block-end: 24px;
 }
 
 h3 {
@@ -184,25 +181,21 @@ p {
 }
 
 
-/* 6. TARJETAS DE LIBROS*/
+/* 6. TARJETAS DE LIBROS */
 
-/* La tarjeta es el marco de referencia para colocar el badge */
+/* La tarjeta es el marco de referencia del badge */
 .card {
     position: relative;
     isolation: isolate;
-
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     overflow: hidden;
-
     box-shadow: var(--shadow-sm);
-
-    margin-top: 16px;
+    margin-block: 16px;
     width: 100%;
     max-width: 360px;
     padding: 1rem;
-    margin-block-end: 1rem;
 }
 
 /* La sombra aumenta cuando pasamos el ratón */
@@ -213,7 +206,7 @@ p {
 /* Título de la tarjeta */
 .card-title {
     color: var(--text-main);
-    margin-top: 8px;
+    margin-block-start: 8px;
 }
 
 /* Autor del libro */
@@ -227,31 +220,28 @@ p {
     font-weight: 700;
 }
 
-/* Portada del libro: mantiene proporción vertical */
+/* Contenedor de la portada */
+.book-cover-wrap {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Las portadas de las tarjetas ocupan el ancho disponible */
+.card .book-cover-wrap {
+    width: 100%;
+}
+
+/* Portada del libro */
 .card-cover {
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
     object-position: center top;
     background-color: var(--color-neutral-100);
-    margin-bottom: 12px;
-}
-
-/* Botón de compra de cada tarjeta */
-.card button {
-    background-color: var(--brand);
-    color: white;
-    border: none;
-    display: inline-block;
-    min-height: 44px;
-    padding: 12px 16px;
-    cursor: pointer;
+    margin-block-end: 12px;
     border-radius: var(--radius-md);
-}
-
-/* Cambia el fondo del botón al pasar el ratón */
-.card button:hover {
-    background-color: var(--brand-hover);
 }
 
 /* Badge de novedad */
@@ -262,7 +252,7 @@ p {
     border-radius: 9999px;
     display: inline-block;
     font-size: var(--text-xs);
-    margin-bottom: 10px;
+    margin-block-end: 10px;
 
     /* Coloca el badge encima de la portada */
     position: absolute;
@@ -283,12 +273,82 @@ article:has(.badge:not(:empty)) {
 
 /* Borde superior de la primera tarjeta después de un h2 */
 h2 + .card {
-    border-top: 3px solid var(--brand);
+    border-block-start: 3px solid var(--brand);
 }
 
-/* 7. BOTONES E ICONOS*/
 
-/* Limpia el estilo predeterminado de los botones con aria-label */
+/* 7. PSEUDOELEMENTOS */
+
+/* Línea decorativa debajo de los títulos de sección */
+section > h2::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-block-start: 0.35rem;
+    background-color: var(--brand);
+    border-radius: 9999px;
+}
+
+/* Punto decorativo del badge destacado */
+.badge--featured::before {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-end: 0.4rem;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Destaca la primera letra de la primera sinopsis */
+.book-synopsis > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 0.9;
+    float: left;
+    margin-inline-end: 0.5rem;
+    color: var(--brand);
+}
+
+/* Cambia el aspecto de los marcadores de la lista */
+.book-specs li::marker {
+    color: var(--brand);
+    font-weight: 700;
+}
+
+/* Estilo del texto seleccionado */
+::selection {
+    background-color: var(--color-primary-100);
+    color: var(--text-main);
+}
+
+
+/* 8. BOTONES E ICONOS */
+
+/* Estilos comunes de los botones de compra */
+.card button, .btn-primary {
+    background-color: var(--brand);
+    color: white;
+    border: none;
+    display: inline-block;
+    min-height: 44px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+/* Cambio de fondo al pasar el ratón */
+.card button:hover, .btn-primary:hover {
+    background-color: var(--brand-hover);
+}
+
+/* Botones con aria-label */
 button[aria-label] {
     background: transparent;
     border: 0;
@@ -298,7 +358,7 @@ button[aria-label] {
     cursor: pointer;
 }
 
-/* Estilo al pasar el ratón por los botones de iconos */
+/* Efecto hover de los botones con aria-label */
 button[aria-label]:hover {
     background-color: var(--color-neutral-100);
     color: var(--brand);
@@ -310,7 +370,7 @@ button[aria-label]:focus-visible {
     outline-offset: 2px;
 }
 
-/* Tamaño y alineación de los iconos SVG */
+/* Tamaño de los iconos SVG */
 .icon {
     display: inline-block;
     width: 1.25rem;
@@ -319,7 +379,7 @@ button[aria-label]:focus-visible {
 }
 
 
-/* 8. BARRA DE NAVEGACIÓN INFERIOR FIJA */
+/* 9. BARRA DE NAVEGACIÓN INFERIOR FIJA */
 
 /* Estilos generales de la navegación */
 nav {
@@ -332,9 +392,12 @@ nav[aria-label="Secciones de la app"] {
     position: fixed;
     inset-block-end: 0;
     inset-inline: 0;
+    width: 100%;
     max-width: 393px;
     margin-inline: auto;
     z-index: var(--z-sticky);
+    text-align: center;
+    padding-block: 0.75rem;
 }
 
 /* Quitamos las viñetas y espacios de la lista */
@@ -342,6 +405,12 @@ nav ul {
     list-style: none;
     padding: 0;
     margin: 0;
+}
+
+/* Coloca los enlaces de navegación en horizontal */
+nav li {
+    display: inline-block;
+    margin-inline: 0.35rem;
 }
 
 /* Enlaces de navegación */
@@ -369,7 +438,7 @@ nav a:focus-visible {
 }
 
 
-/* 9. MENÚ LATERAL CON POPOVER */
+/* 10. MENÚ LATERAL CON POPOVER */
 
 /* Panel lateral que aparece al pulsar el botón hamburguesa */
 .drawer {
@@ -377,14 +446,11 @@ nav a:focus-visible {
     inset-block: 0;
     inset-inline-start: 0;
     inset-inline-end: auto;
-
     margin: 0;
     width: min(75vw, 295px);
     height: 100dvh;
-
     padding: 1.5rem;
     border: 0;
-
     background-color: var(--bg-surface);
     color: var(--text-main);
     box-shadow: var(--shadow-lg);
@@ -396,7 +462,7 @@ nav a:focus-visible {
 }
 
 /* Título del menú */
-.drawer p {
+.drawer h2 {
     font-family: var(--font-display);
     font-weight: 700;
     color: var(--brand);
@@ -425,7 +491,7 @@ nav a:focus-visible {
 }
 
 
-/* 10. VENTANA MODAL CON DIALOG */
+/* 11. VENTANA MODAL CON DIALOG */
 
 /* Apariencia de la ventana modal */
 .modal {
@@ -433,7 +499,6 @@ nav a:focus-visible {
     padding: 1.5rem;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-
     background-color: var(--bg-surface);
     color: var(--text-main);
     box-shadow: var(--shadow-lg);
@@ -446,7 +511,7 @@ nav a:focus-visible {
 
 /* Título del modal */
 .modal h2 {
-    margin-top: 0;
+    margin-block-start: 0;
 }
 
 /* Botón del formulario del modal */
@@ -463,4 +528,47 @@ nav a:focus-visible {
 /* Efecto hover del botón del modal */
 .modal button:hover {
     background-color: var(--brand-hover);
+}
+
+/* Botón secundario del modal */
+.modal .btn-secondary {
+    background-color: var(--color-neutral-200);
+    color: var(--text-main);
+}
+
+.modal .btn-secondary:hover {
+    background-color: var(--color-neutral-300);
+}
+
+
+/* 12. DETALLE DEL LIBRO */
+
+/* Portada de la página de detalle */
+.book-detail .card-cover {
+    width: 200px;
+}
+
+/* Autor del libro en la página de detalle */
+.book-author {
+    color: var(--text-muted);
+    font-size: var(--text-base);
+}
+
+/* Precio del libro en la página de detalle */
+.book-price {
+    color: var(--brand);
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+/* Sinopsis del libro */
+.book-synopsis {
+    max-width: 65ch;
+    margin-block-start: 2rem;
+}
+
+/* Lista de características del libro */
+.book-specs {
+    padding-inline-start: 1.5rem;
+    line-height: 1.8;
 }
